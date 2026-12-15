@@ -11,7 +11,7 @@ st.set_page_config(page_title="NABDH | Clinic Access Lab", page_icon="◉", layo
 
 COPY = {
     "en": {
-        "brand": "NABDH", "sub": "CLINIC ACCESS LAB", "title": "More visits completed.\nNo capacity overrun.",
+        "brand": "NABDH", "sub": "CLINIC ACCESS LAB", "title": "Explore appointment recovery.\nStay within capacity.",
         "lede": "An operations simulator for testing appointment recovery policies under uncertainty.",
         "demo": "Portfolio simulation · Synthetic assumptions · No patient data · Not a clinical scheduling system",
         "lang": "Language / اللغة", "inputs": "Scenario assumptions", "days": "Days in planning window", "cap": "Appointments per day",
@@ -35,7 +35,7 @@ COPY = {
         "author": "A portfolio project by Layan Al-Sarf · Access is an operations outcome.",
     },
     "ar": {
-        "brand": "نَبض", "sub": "مختبر إتاحة المواعيد", "title": "مواعيد مكتملة أكثر.\nدون تجاوز الطاقة.",
+        "brand": "نَبض", "sub": "مختبر إتاحة المواعيد", "title": "استكشفي استعادة المواعيد.\nمع الحفاظ على طاقة العيادة.",
         "lede": "محاكي تشغيلي لاختبار سياسات استعادة المواعيد في ظل عدم اليقين.",
         "demo": "محاكاة لملف الأعمال · افتراضات اصطناعية · بلا بيانات مرضى · ليس نظام جدولة سريريًا",
         "lang": "اللغة / Language", "inputs": "افتراضات السيناريو", "days": "أيام فترة التخطيط", "cap": "المواعيد المتاحة يوميًا",
@@ -79,6 +79,8 @@ h1,h2,h3{color:var(--teal)!important;letter-spacing:-.025em}
 .hero:after{content:'◉';position:absolute;right:4%;top:-70px;font:300px Georgia;color:#ffffff0d;pointer-events:none}
 .brand{color:#E9C98F;font-size:14px;font-weight:700;letter-spacing:.24em}.sub{color:#B9D1D0;font-size:11px;letter-spacing:.16em;margin-top:6px}.title{font:700 clamp(31px,4vw,50px)/1.1 Georgia,serif;white-space:pre-line;margin:24px 0 12px}.lede{color:#E0EBE9;max-width:850px;font-size:16px}.badge{display:inline-block;border:1px solid #e9c98f66;color:#F0D8AA;border-radius:999px;padding:8px 12px;font-size:11px;margin-top:17px}
 [data-testid=stMetric]{background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px;box-shadow:0 5px 20px #12253208}[data-testid=stMetricLabel]{color:var(--muted)!important}[data-testid=stMetricValue]{color:var(--teal)!important;font-family:Georgia,serif!important;font-weight:700}
+[data-testid="stSidebar"] label,[data-testid="stSidebar"] [data-testid="stWidgetLabel"],[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p{color:var(--ink)!important;opacity:1!important}
+[data-testid="stTabs"] button{color:var(--ink)!important}[data-testid="stTabs"] button[aria-selected="true"]{color:var(--teal)!important;border-bottom-color:var(--coral)!important}
 .callout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--sand);padding:15px 17px;border-radius:12px;color:#485961;font-size:13px}.guard{background:#FCEEEA;border:1px solid #F0D1C9;border-left:4px solid var(--coral);padding:15px 17px;border-radius:12px;color:#583F39;font-size:13px}.sig{border-top:1px solid var(--line);margin-top:24px;padding-top:14px;color:var(--muted);font-size:12px}
 [dir=rtl] .hero{text-align:right}[dir=rtl] .hero:after{right:auto;left:4%}
 </style>

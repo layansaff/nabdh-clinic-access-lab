@@ -7,6 +7,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
+COPY .streamlit/config.toml .streamlit/config.toml
 COPY app.py nabdh_core.py ./
 
 RUN addgroup --system app && adduser --system --ingroup app --home /home/app app \
