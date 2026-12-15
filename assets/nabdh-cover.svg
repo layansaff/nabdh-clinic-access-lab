@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">NABDH Clinic Access Lab</title>
+  <desc id="desc">A teal operations analytics identity with an appointment grid and a capacity line, representing a clinic access simulation.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#102D3B"/>
+      <stop offset=".58" stop-color="#146C70"/>
+      <stop offset="1" stop-color="#285867"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#D8735F"/>
+      <stop offset="1" stop-color="#E9C98F"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity=".06" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" rx="34" fill="url(#bg)"/>
+  <rect width="1200" height="630" rx="34" fill="url(#grid)"/>
+  <circle cx="1030" cy="116" r="270" fill="#A6D1C6" opacity=".06"/>
+  <circle cx="1040" cy="106" r="205" fill="none" stroke="#B9D1D0" stroke-opacity=".16" stroke-width="1.5"/>
+  <circle cx="1040" cy="106" r="164" fill="none" stroke="#B9D1D0" stroke-opacity=".11" stroke-width="1.5"/>
+  <g transform="translate(715 174)" opacity=".97">
+    <rect width="380" height="260" rx="24" fill="#102D3B" fill-opacity=".42" stroke="#B9D1D0" stroke-opacity=".35"/>
+    <path d="M0 69h380M80 0v260M176 0v260M272 0v260" stroke="#B9D1D0" stroke-opacity=".2"/>
+    <path d="M0 133h380M0 197h380" stroke="#B9D1D0" stroke-opacity=".2"/>
+    <rect x="95" y="82" width="66" height="42" rx="12" fill="#357C8A"/>
+    <rect x="286" y="146" width="66" height="42" rx="12" fill="url(#accent)"/>
+    <rect x="191" y="210" width="66" height="32" rx="10" fill="#73A9A0" opacity=".88"/>
+    <path d="M22 227c45-35 79 20 124-15 37-29 62-31 91-5 41 37 78-21 121-49" fill="none" stroke="#E9C98F" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="337" cy="158" r="7" fill="#102D3B"/>
+  </g>
+  <g transform="translate(70 76)">
+    <circle cx="29" cy="26" r="23" fill="none" stroke="#E9C98F" stroke-width="2"/>
+    <path d="M13 27h9l6-11 7 22 6-11h8" fill="none" stroke="#E9C98F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="70" y="36" fill="#F7FAF8" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="6">NABDH</text>
+    <text x="0" y="127" fill="#F7FAF8" font-family="Georgia,serif" font-size="64" font-weight="700">Clinic Access Lab</text>
+    <text x="2" y="176" fill="#D8E8E4" font-family="Arial,sans-serif" font-size="24">A capacity-safe simulator for appointment recovery</text>
+    <path d="M2 216h370" stroke="#E9C98F" stroke-width="2" opacity=".78"/>
+    <text x="2" y="256" fill="#B9D1D0" font-family="Arial,sans-serif" font-size="16" letter-spacing="2">OPERATIONS ANALYTICS · MONTE CARLO · SENSITIVITY</text>
+    <text x="2" y="480" fill="#F0D8AA" font-family="Arial,sans-serif" font-size="17" font-weight="700">Independent portfolio project · Layan Al-Sarf</text>
+  </g>
+  <text x="1035" y="530" text-anchor="middle" fill="#D8E8E4" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">NO OVERBOOKING</text>
+</svg>
