@@ -10,6 +10,7 @@ class AppSmokeTests(unittest.TestCase):
         app = AppTest.from_file(str(app_path), default_timeout=30).run()
         self.assertEqual(len(app.exception), 0)
         self.assertEqual(len(app.tabs), 4)
+        self.assertEqual(app.get("slider")[0].value, 30)
         self.assertEqual(len(app.get("download_button")), 1)
         self.assertEqual(app.get("download_button")[0].label, "Download pilot measurement plan (CSV)")
         app.session_state["lang"] = "ar"
