@@ -1,5 +1,8 @@
 # Case study: NABDH Clinic Access Lab
 
+**Live demo:** https://nabdh-clinic-access-lab.onrender.com/
+**Source code:** https://github.com/layansaff/nabdh-clinic-access-lab
+
 ## The question
 
 How could an outpatient operations team reduce idle appointment capacity without using blanket overbooking that risks exceeding clinic capacity?

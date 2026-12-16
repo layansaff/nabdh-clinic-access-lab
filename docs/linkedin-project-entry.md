@@ -20,7 +20,8 @@ Python · NumPy · pandas · Streamlit · Plotly · Operations Analytics · Mont
 
 Use `assets/nabdh-cover.svg` as the repository/project cover. For LinkedIn media upload, export it as PNG or use a real screenshot from the running app; avoid presenting a mockup as a real product screenshot.
 
-## Links to add after publication
+## Links
 
-- Live demo: add the deployed Render URL after the first successful deployment.
-- Source code: add the public GitHub repository URL after publication.
+- Live demo: https://nabdh-clinic-access-lab.onrender.com/
+- Source code: https://github.com/layansaff/nabdh-clinic-access-lab
+- Case study: https://github.com/layansaff/nabdh-clinic-access-lab/blob/main/docs/case-study.md

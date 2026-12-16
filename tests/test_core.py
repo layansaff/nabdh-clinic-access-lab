@@ -64,6 +64,26 @@ class SimulationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             run_scenario(Scenario(waitlist_per_day=-1), False, True)
 
+    def test_fractional_day_count_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_scenario(Scenario(days=1.5), False, False)
+
+    def test_negative_seed_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_scenario(Scenario(seed=-1), False, False)
+
+    def test_seed_that_overflows_derived_rng_seeds_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_scenario(Scenario(seed=2**64 - 2), False, False)
+
+    def test_non_finite_probability_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_scenario(Scenario(reminder_effect=float("nan")), True, False)
+
+    def test_non_finite_waitlist_probability_override_is_rejected(self):
+        with self.assertRaises(ValueError):
+            run_scenario(Scenario(), False, True, fill_probability=float("inf"))
+
 
 if __name__ == "__main__":
     unittest.main()

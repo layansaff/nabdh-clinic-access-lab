@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from math import isfinite
+from numbers import Integral, Real
 
 import numpy as np
 import pandas as pd
@@ -32,15 +34,20 @@ POLICIES = {
 
 
 def validate(s: Scenario) -> None:
+    for name in ("days", "daily_capacity", "waitlist_per_day", "runs", "seed"):
+        value = getattr(s, name)
+        if isinstance(value, bool) or not isinstance(value, Integral):
+            raise ValueError(f"{name} must be an integer")
     if s.days < 1 or s.daily_capacity < 1 or s.runs < 1:
         raise ValueError("days, daily_capacity, and runs must be positive")
     if s.waitlist_per_day < 0:
         raise ValueError("waitlist_per_day cannot be negative")
-    if not 0 <= s.booked_utilization <= 1:
-        raise ValueError("booked_utilization must be between 0 and 1")
-    rates = ("no_show_rate", "cancellation_rate", "early_cancellation_share", "reminder_reach", "reminder_effect", "conversion_to_early_cancel", "waitlist_fill_probability")
+    if not 0 <= s.seed <= (2**64 - 3):
+        raise ValueError("seed must be between 0 and 2**64 - 3")
+    rates = ("booked_utilization", "no_show_rate", "cancellation_rate", "early_cancellation_share", "reminder_reach", "reminder_effect", "conversion_to_early_cancel", "waitlist_fill_probability")
     for name in rates:
-        if not 0 <= getattr(s, name) <= 1:
+        value = getattr(s, name)
+        if isinstance(value, bool) or not isinstance(value, Real) or not isfinite(float(value)) or not 0 <= value <= 1:
             raise ValueError(f"{name} must be between 0 and 1")
     if s.no_show_rate + s.cancellation_rate > 1:
         raise ValueError("no-show and cancellation rates cannot sum above 100%")
@@ -57,7 +64,7 @@ def run_scenario(s: Scenario, reminders: bool, waitlist: bool, *, fill_probabili
     """
     validate(s)
     probability = s.waitlist_fill_probability if fill_probability is None else fill_probability
-    if not 0 <= probability <= 1:
+    if isinstance(probability, bool) or not isinstance(probability, Real) or not isfinite(float(probability)) or not 0 <= probability <= 1:
         raise ValueError("fill_probability must be between 0 and 1")
 
     capacity = s.days * s.daily_capacity

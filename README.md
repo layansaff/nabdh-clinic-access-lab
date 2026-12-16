@@ -4,6 +4,10 @@
 
 **A bilingual outpatient operations simulator that compares appointment recovery policies under uncertainty while enforcing a hard capacity ceiling.**
 
+[Open the live demo](https://nabdh-clinic-access-lab.onrender.com/) · [Browse the source code](https://github.com/layansaff/nabdh-clinic-access-lab) · [Read the case study](docs/case-study.md)
+
+[![Tests and container build](https://github.com/layansaff/nabdh-clinic-access-lab/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/layansaff/nabdh-clinic-access-lab/actions/workflows/tests.yml) [![CodeQL](https://github.com/layansaff/nabdh-clinic-access-lab/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/layansaff/nabdh-clinic-access-lab/actions/workflows/codeql.yml)
+
 ## Why this project
 
 Missed appointments and late cancellations can leave clinic capacity unused while patients continue to wait. NABDH tests a bounded operational idea: reminders may surface a cancellation earlier, and a waitlist can refill a released slot. It does not overbook appointments. The problem connects to Layan Al-Sarf's confirmed experience supporting patient registration, appointments, and insurance administration.
@@ -40,9 +44,18 @@ py -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-## Deployment preparation
+## Live demo and deployment
 
-`Dockerfile` and `render.yaml` are included for a Render web service. The app binds to the `PORT` environment variable on `0.0.0.0`, runs as a non-root user, and exposes Streamlit's health endpoint. Push this project to a repository and select that repository's Blueprint in Render to create the service. This checkout has not been published or deployed.
+The [public demo](https://nabdh-clinic-access-lab.onrender.com/) is deployed on Render. It uses synthetic assumptions, has no patient-data integration, and is not a clinical scheduling system. The service may take time to wake after inactivity on its free plan.
+
+The deployment configuration is in `Dockerfile` and `render.yaml`. The container binds to Render's `PORT` on `0.0.0.0`, runs as a non-root user, and exposes Streamlit's health endpoint. Build context exclusions are defined in `.dockerignore`.
+
+## Security and maintenance
+
+- GitHub Actions runs the unit and bilingual UI smoke tests, then builds the container on pushes and pull requests.
+- CodeQL analyzes the Python code and GitHub Actions workflows on pushes, pull requests, and a weekly schedule.
+- Dependabot is configured for weekly Python and GitHub Actions dependency updates; repository alerts and security updates are enabled.
+- Secret scanning and push protection are enabled for the public repository. See [SECURITY.md](SECURITY.md) for private reporting and scope.
 
 ## Limitations
 
