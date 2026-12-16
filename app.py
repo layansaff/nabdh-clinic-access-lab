@@ -90,7 +90,7 @@ if lang == "ar":
 
 with st.sidebar:
     st.subheader(t["inputs"])
-    days = st.slider(t["days"], 14, 90, 30, step=7)
+    days = st.slider(t["days"], 14, 90, 30, step=1)
     capacity = st.slider(t["cap"], 20, 400, 120, step=10)
     utilization = st.slider(t["util"], .60, 1.0, .92, step=.01)
     no_show = st.slider(t["noshow"], .02, .40, .18, step=.01)
