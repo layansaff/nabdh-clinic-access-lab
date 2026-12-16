@@ -22,8 +22,12 @@ COPY = {
         "added": "Additional completed visits", "unused": "Fewer unused slots", "noshow_delta": "No-show rate reduction", "util_delta": "Capacity utilization lift",
         "ci": "90% simulation interval", "completed": "Completed visits per planning window", "occupancy": "Capacity use", "range": "90% modeled range", "policy_axis": "Policy",
         "recovered": "Expected appointments refilled from waitlist", "baseline": "Current", "policy": "Proposed", "notpromise": "These are scenario outputs, not measured results. The interval describes simulation variability under your assumptions; it is not a confidence interval from hospital data.",
-        "sens_title": "Where does the policy help most?", "sens_copy": "Change the assumed reminder effect and waitlist fill success. The heatmap shows modeled additional completed visits; it does not prove either assumption is true locally.",
-        "effect_axis": "Reminder effect", "fill_axis": "Waitlist fill probability", "extra": "Additional visits per planning window",
+        "sens_title": "Find the decision frontier", "sens_copy": "Test 25 combinations of reminder effect and waitlist fill success. The frontier asks which combinations still clear your access target at the 5th percentile of paired simulations—not just at the average. These assumptions are not local evidence.",
+        "effect_axis": "Reminder effect", "fill_axis": "Waitlist fill probability", "extra": "Lower 5th percentile of added visits",
+        "target": "Minimum additional visits to explore", "target_help": "Planning threshold only; it is not a promised outcome.",
+        "frontier_metric": "Assumption pairs clearing target", "frontier_caption": "Cells show the 5th percentile of paired modeled uplift. A check means the target was met in at least 95% of simulated runs for that assumption pair.",
+        "frontier_download": "Export decision frontier (CSV)", "frontier_result": "of 25 tested assumption pairs clear the target", "frontier_note": "This is a stress test of assumptions, not a forecast or confidence interval from clinic data. Validate local rates and operational feasibility before acting.",
+        "expected_uplift": "Expected modeled uplift", "lower_tail": "5th percentile modeled uplift", "target_column": "Planning target", "clears_target": "Clears target",
         "problem": "The operational problem", "problem_copy": "Missed visits and late cancellations leave appointment capacity unused, while patients may still wait for access. A blanket overbooking policy can create crowding. This prototype instead tests reminders that may surface cancellations earlier and a capacity-limited waitlist that fills only released slots.",
         "assumptions": "Assumptions and guardrails", "guard": "No overbooking: completed visits cannot exceed physical capacity. Patient attendance and cancellation behavior are modeled, not observed. Reminder effects vary by population and workflow; local baseline rates and a governed pilot are needed before any operational decision.",
         "measurement": "Pilot measures to validate", "measures": "Appointment completion rate · no-show rate · early-cancellation lead time · released slots refilled · patient wait time · staff workload · subgroup differences",
@@ -46,8 +50,12 @@ COPY = {
         "added": "زيادة الزيارات المكتملة", "unused": "انخفاض المواعيد غير المستغلة", "noshow_delta": "انخفاض عدم الحضور", "util_delta": "تحسن استخدام الطاقة",
         "ci": "نطاق المحاكاة 90٪", "completed": "الزيارات المكتملة خلال فترة التخطيط", "occupancy": "استخدام الطاقة", "range": "النطاق المتوقع في 90٪ من المحاكاة", "policy_axis": "السياسة",
         "recovered": "المواعيد المتوقع استعادتها من قائمة الانتظار", "baseline": "الحالي", "policy": "المقترح", "notpromise": "هذه مخرجات سيناريو وليست نتائج مقاسة. يصف النطاق تذبذب المحاكاة وفق افتراضاتك، ولا يمثل نطاق ثقة مستخرجًا من بيانات مستشفى.",
-        "sens_title": "متى تكون السياسة أنفع؟", "sens_copy": "غيّري أثر التذكير المفترض واحتمال نجاح قائمة الانتظار. تعرض الخريطة الزيارات الإضافية المحاكاة ولا تثبت صحة الافتراضات محليًا.",
-        "effect_axis": "أثر التذكير", "fill_axis": "نجاح قائمة الانتظار", "extra": "زيارات إضافية لكل فترة تخطيط",
+        "sens_title": "اكتشفي حدّ القرار", "sens_copy": "اختبري 25 تركيبة من أثر التذكير ونجاح قائمة الانتظار. يوضح الحد التركيبات التي تحقق هدف الإتاحة حتى عند الشريحة المئوية الخامسة من المحاكاة، وليس المتوسط فقط. هذه افتراضات وليست دليلًا محليًا.",
+        "effect_axis": "أثر التذكير", "fill_axis": "نجاح قائمة الانتظار", "extra": "الشريحة المئوية الخامسة للزيارات الإضافية",
+        "target": "الحد الأدنى للزيارات الإضافية لاستكشافه", "target_help": "عتبة تخطيطية فقط وليست نتيجة مضمونة.",
+        "frontier_metric": "تركيبات الافتراضات التي تحقق الهدف", "frontier_caption": "تعرض الخلايا الشريحة المئوية الخامسة للزيادة المحاكاة. علامة ✓ تعني تحقق الهدف في 95٪ على الأقل من مرات المحاكاة لهذه التركيبة.",
+        "frontier_download": "تنزيل بيانات حدّ القرار (CSV)", "frontier_result": "من أصل 25 تركيبة افتراضات تحقق الهدف", "frontier_note": "هذا اختبار ضغط للافتراضات وليس تنبؤًا أو نطاق ثقة مستخرجًا من بيانات عيادة. تحققي من المعدلات المحلية وإمكانية التنفيذ قبل اتخاذ أي إجراء.",
+        "expected_uplift": "الزيادة المتوقعة في المحاكاة", "lower_tail": "الشريحة المئوية الخامسة للزيادة", "target_column": "الهدف التخطيطي", "clears_target": "تحقق الهدف",
         "problem": "المشكلة التشغيلية", "problem_copy": "يترك عدم الحضور والإلغاء المتأخر مواعيد غير مستغلة بينما قد ينتظر مرضى آخرون. وقد يؤدي الحجز فوق الطاقة إلى الازدحام. يختبر النموذج التذكير الذي قد يكشف الإلغاء مبكرًا، مع قائمة انتظار لا تملأ إلا المواعيد التي أُتيحت فعليًا.",
         "assumptions": "الافتراضات والضوابط", "guard": "لا يوجد حجز فوق الطاقة: لا تتجاوز الزيارات المكتملة السعة الفعلية. سلوك الحضور والإلغاء افتراضي لا مرصود. يختلف أثر التذكير حسب الفئة وسير العمل؛ يلزم قياس المعدلات المحلية وتجربة محكومة قبل اتخاذ قرار تشغيلي.",
         "measurement": "مقاييس تجربة التحقق", "measures": "معدل إكمال المواعيد · عدم الحضور · وقت الإلغاء المبكر · المواعيد المعاد شغلها · وقت انتظار المريض · جهد الموظفين · الفروق بين الفئات",
@@ -146,22 +154,40 @@ with tabs[0]:
 with tabs[1]:
     st.subheader(t["sens_title"])
     st.caption(t["sens_copy"])
+    target_max = min(1000, days * capacity)
+    target = st.slider(t["target"], 0, target_max, min(100, target_max), step=10, help=t["target_help"])
     effects = [0.0, .10, .20, .30, .40]
     fills = [0.0, .25, .50, .75, 1.0]
-    matrix=[]
+    matrix = []
+    expected_matrix = []
     for e in effects:
-        row=[]
+        row = []
+        expected_row = []
         for f in fills:
             scenario = Scenario(days=days,daily_capacity=capacity,booked_utilization=utilization,no_show_rate=no_show,cancellation_rate=cancellation,early_cancellation_share=early_share,reminder_reach=reach,reminder_effect=e,conversion_to_early_cancel=conversion,waitlist_per_day=waitlist,waitlist_fill_probability=f,runs=min(runs,200),seed=20261209)
             _, d = compare_policies(scenario)
-            row.append(float(d.loc[(d.policy.eq(combined_name)) & d.metric.eq("additional_completed_visits"),"mean"].iloc[0]))
+            result = d.loc[(d.policy.eq(combined_name)) & d.metric.eq("additional_completed_visits")].iloc[0]
+            row.append(float(result["p05"]))
+            expected_row.append(float(result["mean"]))
         matrix.append(row)
+        expected_matrix.append(expected_row)
     heat=pd.DataFrame(matrix,index=[f"{v:.0%}" for v in effects],columns=[f"{v:.0%}" for v in fills])
     heat.index.name=t["effect_axis"]
     heat.columns.name=t["fill_axis"]
     fig=px.imshow(heat,text_auto=".0f",aspect="auto",color_continuous_scale=["#EEF2ED","#73A9A0","#146C70"])
     fig.update_layout(coloraxis_colorbar_title=t["extra"],height=430,margin=dict(l=8,r=8,t=12,b=8))
+    fig.update_traces(text=[[f"{value:.0f}{' ✓' if value >= target else ''}" for value in row] for row in matrix])
     st.plotly_chart(fig,width="stretch",config={"displayModeBar":False})
+    passed = sum(value >= target for row in matrix for value in row)
+    frontier_cols = st.columns([1, 2])
+    frontier_cols[0].metric(t["frontier_metric"], f"{passed} / 25")
+    frontier_cols[1].caption(t["frontier_caption"])
+    frontier_data = pd.DataFrame([
+        {t["effect_axis"]: f"{e:.0%}", t["fill_axis"]: f"{f:.0%}", t["expected_uplift"]: expected_matrix[i][j], t["lower_tail"]: matrix[i][j], t["target_column"]: target, t["clears_target"]: matrix[i][j] >= target}
+        for i, e in enumerate(effects) for j, f in enumerate(fills)
+    ])
+    st.download_button(t["frontier_download"], data=frontier_data.to_csv(index=False).encode("utf-8-sig"), file_name="nabdh-decision-frontier.csv", mime="text/csv")
+    st.markdown(f'<div class="guard">{passed} {t["frontier_result"]}. {t["frontier_note"]}</div>', unsafe_allow_html=True)
     st.markdown(f'<div class="callout">{t["problem_copy"]}</div>',unsafe_allow_html=True)
 
 with tabs[2]:

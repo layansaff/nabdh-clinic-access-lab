@@ -18,6 +18,8 @@ Refills are sampled from eligible early cancellations, capped by both the releas
 
 Each result is a Monte Carlo run with a reproducible random seed. The app reports the 5th–95th percentile interval over simulations (a 90% simulation interval). It is not a statistical confidence interval over observed facility data.
 
+The decision frontier repeats the paired policy comparison across 25 combinations of reminder effect (0%–40%) and waitlist-fill probability (0%–100%), using up to 200 runs per combination. It displays the 5th percentile of additional completed visits for each combination and compares it with a user-set planning target. A combination clears the target when its empirical 5th percentile is at least that target. This is a downside-oriented scenario screen, not a calibrated chance of success; it does not account for uncertainty in the input assumptions themselves, and the grid is not a local estimate.
+
 ## Key measures
 
 - **Completed visits:** scheduled attended visits plus waitlist refills.

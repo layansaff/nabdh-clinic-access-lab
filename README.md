@@ -17,7 +17,8 @@ Missed appointments and late cancellations can leave clinic capacity unused whil
 - Change capacity, booking utilization, baseline no-show and cancellation assumptions, reminder reach and effect, and waitlist capacity and fill probability.
 - Compare four distinct options: current workflow, reminder only, waitlist only, and the combined policy.
 - Use paired random baselines so policy differences are evaluated against the same underlying simulated appointment outcomes.
-- See a 90% **simulation interval** for modeled outcomes and a sensitivity heatmap for reminder and waitlist assumptions.
+- See a 90% **simulation interval** for modeled outcomes, then use the decision frontier to test 25 reminder and waitlist assumption pairs against an access target using the lower 5th percentile of paired simulated lift.
+- Export the decision frontier as CSV, including each tested assumption pair, expected uplift, lower-tail uplift, target, and pass/fail result.
 - Download the pilot measurement plan in the selected interface language, with definitions for attendance, access, staffing and capacity guardrails.
 - Inspect guardrails, a pilot blueprint, and research context in Arabic or English.
 
@@ -27,7 +28,7 @@ NABDH uses a light ivory canvas (`#F4F6F2`) with deep teal (`#102D3B`) and sea-g
 
 ## What makes it a decision tool
 
-The interface is backed by an explicit categorical appointment-outcome simulation, not just static charts. It separates the effects of reminders and waitlists instead of crediting the combined scenario alone. A released slot can be refilled only up to the waitlist ceiling; a completed visit cannot exceed physical capacity. The sensitivity view exposes how results change when uncertain assumptions change.
+The interface is backed by an explicit categorical appointment-outcome simulation, not just static charts. It separates the effects of reminders and waitlists instead of crediting the combined scenario alone. A released slot can be refilled only up to the waitlist ceiling; a completed visit cannot exceed physical capacity. The decision frontier goes beyond a mean-only sensitivity chart: it asks how many assumption combinations still meet a user-set target at the 5th percentile of paired simulation runs, making downside variability visible before a team considers a pilot.
 
 ## Research scope
 
@@ -61,6 +62,7 @@ The deployment configuration is in `Dockerfile` and `render.yaml`. The container
 
 - No patient-level or facility data are used. All rates are illustrative inputs, not measured Saudi benchmarks.
 - The simulation is not a forecast or a causal estimate. Published intervention effects are not presented as local results.
+- The decision frontier's lower-tail result is an empirical simulation percentile across tested assumptions, not a 95% real-world success probability or a confidence interval.
 - It is an aggregate planning-window model, not a day-by-day queueing or slot-matching simulator; it does not estimate patient wait times.
 - It does not connect to a hospital system, contact patients, book appointments, or make patient-level decisions.
 - A real pilot would need authorized data, stakeholder review, and safeguards for waiting time, accessibility, equity, workload, staffed capacity, and clinical urgency.
